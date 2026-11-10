@@ -6,7 +6,7 @@ namespace Medas\EntityChangeLog\Change;
 
 use Medas\Core\{Interfaces\HasId, Interfaces\Uuid, Types\Binary};
 use Medas\EntityChangeLog\ConfigOptions\{ListingsStore, StorageName};
-use Medas\EntityManager\Attributes\{CompoundIndex, Entity as EntityAttr, Id};
+use Medas\EntityManager\Attributes\{AppendOnly, CompoundIndex, Entity as EntityAttr, Id};
 
 /**
  * Lists an entry in the history of one entity: the entity that changed, and every
@@ -15,6 +15,7 @@ use Medas\EntityManager\Attributes\{CompoundIndex, Entity as EntityAttr, Id};
  */
 #[EntityAttr, EntityAttr\StorageConfigOption(StorageName::class), EntityAttr\StoreConfigOption(ListingsStore::class)]
 #[CompoundIndex('entity', 'entityId')]
+#[AppendOnly]
 class HistoryListing implements HasId
 {
     #[Id]

@@ -7,6 +7,7 @@ namespace Medas\EntityChangeLog\Change;
 use Medas\Core\{Interfaces\HasId, Types\Binary};
 use Medas\EntityChangeLog\ConfigOptions\{EntityNamesStore, StorageName};
 use Medas\EntityManager\Attributes\{
+    AppendOnly,
     Entity as EntityAttribute,
     Entity\StorageConfigOption,
     Entity\StoreConfigOption,
@@ -14,6 +15,7 @@ use Medas\EntityManager\Attributes\{
 };
 
 #[EntityAttribute, StorageConfigOption(StorageName::class), StoreConfigOption(EntityNamesStore::class)]
+#[AppendOnly]
 class Entity implements HasId
 {
     #[Id, Binary(length: 20)]
